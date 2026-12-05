@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1400" preserveAspectRatio="xMidYMid slice">
+  <!-- Stand-in for the hero photo (finished home above the water at dusk). Replace with Chris's photo. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3B4E58"/>
+      <stop offset=".45" stop-color="#8A9AA0"/>
+      <stop offset=".62" stop-color="#C9B9A2"/>
+      <stop offset=".7" stop-color="#D9C3A2"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5D7079"/>
+      <stop offset="1" stop-color="#1E2C33"/>
+    </linearGradient>
+    <linearGradient id="fog" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E4E2DC" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#E4E2DC" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#E4E2DC" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F2C98A"/>
+      <stop offset="1" stop-color="#C98B4E"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="1400" fill="url(#sky)"/>
+  <!-- far islands -->
+  <path d="M0 760 L80 720 140 735 210 690 300 728 380 700 470 740 560 712 640 745 900 720 900 800 0 800Z" fill="#6E7F86"/>
+  <rect y="650" width="900" height="160" fill="url(#fog)"/>
+  <!-- sea -->
+  <rect y="790" width="900" height="610" fill="url(#sea)"/>
+  <g stroke="#9FB0B5" stroke-opacity=".35" stroke-width="2" fill="none">
+    <path d="M40 860 h120 M260 880 h90 M520 850 h140 M700 900 h120 M120 960 h160 M430 990 h120"/>
+  </g>
+  <!-- headland with rainforest -->
+  <path d="M0 1400 L0 900 C120 880 210 905 300 930 C390 955 470 960 560 990 C650 1020 760 1090 900 1110 L900 1400Z" fill="#26343A"/>
+  <g fill="#1B262B">
+    <path d="M30 905 l22 -120 22 120z M70 900 l26 -150 26 150z M118 900 l20 -100 20 100z M150 905 l28 -170 28 170z M200 912 l22 -110 22 110z"/>
+    <path d="M760 1092 l24 -140 24 140z M800 1100 l30 -180 30 180z M850 1106 l22 -120 22 120z"/>
+  </g>
+  <!-- the house: cedar box with a shed roof, lit windows -->
+  <g transform="translate(360 840)">
+    <path d="M0 120 V40 L250 0 V120Z" fill="#7A4E32"/>
+    <path d="M-10 44 L260 -4 L260 6 L-10 54Z" fill="#2A2522"/>
+    <rect x="20" y="58" width="130" height="52" fill="url(#glow)"/>
+    <rect x="165" y="38" width="62" height="72" fill="url(#glow)"/>
+    <g stroke="#7A4E32" stroke-width="4"><path d="M63 58 v52 M106 58 v52 M196 38 v72"/></g>
+    <path d="M-30 120 H290 V130 H-30Z" fill="#3B2E26"/>
+  </g>
+  <!-- rocks and surf -->
+  <path d="M0 1180 C140 1150 260 1170 380 1210 C520 1255 700 1240 900 1280 L900 1400 0 1400Z" fill="#141D21"/>
+  <path d="M0 1190 C140 1160 260 1180 380 1220" stroke="#C9D2D3" stroke-opacity=".5" stroke-width="3" fill="none"/>
+</svg>

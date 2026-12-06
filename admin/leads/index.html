@@ -94,6 +94,7 @@
     <span class="who" id="who"></span>
     <a class="btn small" href="/admin/photos/" id="photos-link">📷 Photos</a>
     <a class="btn small" href="/admin/builds/" id="builds-link">🏠 Builds</a>
+    <a class="btn small" href="https://trades-books.netlify.app/?b=saltwater-building-co" id="books-link" rel="noopener" hidden>📒 Books</a>
     <button class="small" id="chpw" type="button" hidden>Change password</button>
     <button class="small" id="signout" type="button" hidden>Sign out</button>
   </div>
@@ -156,6 +157,12 @@
   </section>
 </main>
 
+<script>
+  // ★ BOOKS ★ Trades Books (job costs, receipts, invoices) for Saltwater, its own separate login.
+  // Off until Dan says go. Set to true to show the 📒 Books button; it opens Trades Books on Saltwater's books.
+  var BOOKS_ENABLED = false;
+  document.getElementById('books-link').hidden = !BOOKS_ENABLED;
+</script>
 <script>
   window.LEAD_DOOR = {
     // ---- the only part that differs per site ----

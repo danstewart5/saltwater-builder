@@ -7,14 +7,6 @@
 <meta name="referrer" content="no-referrer">
 <title>Website photos · Saltwater Building Co</title>
 <meta name="theme-color" content="#F5F3F3">
-<!--
-  Private owner page: upload photos for this website. Not in search (noindex), not in the sitemap.
-  Signs in to the shared database (Supabase project "Lead-tracker") with the public key only; row level security
-  lets only this business's owners change its photos. The public site shows them through /js/site-photos.js.
-  Source of this file: danstewart5/Sitewalk-leads site-kit/admin-photos.html (only the SITE block and colours differ per site).
-  Owners change photos; staff get a view-only list (viewOnly; the database enforces this too).
-  Same sign-in as the Leads page (storageKey lead-door-auth), so going Leads -> Photos needs no second sign-in.
--->
 <style>
   :root { --accent: #2D4955; --accent-ink: #ffffff; --accent-text: #2D4955; --ink: #1d1d1f; --muted: #66666b; --line: #e3e1dc; --bg: #f7f6f3; --card: #fff; --red: #b42318; }
   * { box-sizing: border-box; }
@@ -37,8 +29,6 @@
   .link { background: none; border: 0; color: var(--accent-text); text-decoration: underline; min-height: 40px; padding: 0; }
   .msg { min-height: 1.4em; font-size: 14px; color: var(--muted); margin: 10px 0 0; }
   .msg.err { color: var(--red); }
-  /* Brand colour on "Add photos": the id beats photo-manager.js's own .pm default (blue).
-     --accent-ink is the text on the brand colour (dark on light brands, white on dark ones). */
   .pm, #v-photos.pm { --pm-accent: var(--accent); }
   #v-photos .pm-add { color: var(--accent-ink); }
   .vo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
@@ -55,6 +45,7 @@
     <h1 id="title">Website photos</h1>
     <span class="who" id="who"></span>
     <a class="btn small" id="leads" hidden>Leads</a>
+    <a class="btn small" href="/admin/books/">Books</a>
     <a class="btn small" href="/admin/builds/">Builds</a>
     <a class="btn small" href="/" target="_blank" rel="noopener">View site</a>
     <button class="small" id="signout" type="button" hidden>Sign out</button>
@@ -62,7 +53,6 @@
 </header>
 <main>
   <p id="loading" class="msg">Loading…</p>
-
   <section class="card signin" id="v-signin" hidden>
     <h2>Owner sign in</h2>
     <p class="msg" style="margin-top:0">Private page for the business owner: add and arrange the photos on your website.</p>
@@ -89,23 +79,18 @@
     </form>
     <p class="msg" id="signin-msg" role="status"></p>
   </section>
-
   <section class="card signin" id="v-none" hidden>
     <h2>Not set up yet</h2>
     <p>You're signed in as <b id="none-email"></b>, but this account can't change the photos on this website yet.</p>
     <p class="msg">Ask your web person to add this email, then sign in again.</p>
   </section>
-
   <section id="v-photos" hidden></section>
 </main>
-
 <script>
   window.PHOTO_DOOR = {
-    // ---- the only part that differs per site ----
     site: 'saltwater-builder',
     brand: 'Saltwater Building Co',
-    leadsUrl: '/admin/leads/',  // shares the Leads page's sign-in (storageKey lead-door-auth), so no second sign-in
-    // ---- shared database (public values; row level security decides who can change what) ----
+    leadsUrl: '/admin/leads/',
     supabaseUrl: 'https://cgrqejsigmzvlhlmvjbx.supabase.co',
     supabaseKey: 'sb_publishable_UkXqc8XM9vH8LLQ9CO_u7g_b1qZ1KxP',
   };
@@ -120,13 +105,11 @@
   var sb = null, user = null, lastUid;
   $('title').textContent = 'Photos · ' + CFG.brand;
   if (CFG.leadsUrl && CFG.leadsUrl.charAt(0) === '/') { $('leads').href = CFG.leadsUrl; $('leads').hidden = false; }
-
   function show(name) {
     ['loading', 'v-signin', 'v-none', 'v-photos'].forEach(function (v) { $(v).hidden = v !== name; });
     $('signout').hidden = !(name === 'v-none' || name === 'v-photos');
   }
   function say(text, err) { var m = $('signin-msg'); m.textContent = text || ''; m.className = 'msg' + (err ? ' err' : ''); }
-
   if (!window.supabase || !window.supabase.createClient || !window.PhotoManager) {
     show('v-signin'); say('Couldn’t load the sign-in system. Check your connection and refresh.', true); return;
   }
@@ -134,7 +117,6 @@
     auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: 'lead-door-auth' } });
   sb.auth.onAuthStateChange(function (_e, session) { setTimeout(function () { onSession(session); }, 0); });
   sb.auth.getSession().then(function (r) { onSession(r.data && r.data.session); });
-
   function onSession(session) {
     var u = session && session.user ? session.user : null;
     var uid = u ? u.id : null;
@@ -144,7 +126,6 @@
     if (!u) { $('who').textContent = ''; show('v-signin'); return; }
     $('who').textContent = u.email || '';
     show('loading');
-    // Join any business this email was invited to, then find this website's business.
     sb.rpc('accept_invites').then(function () { return sb.rpc('my_businesses'); }).then(function (r) {
       if (r.error) throw r.error;
       var mine = r.data || [];
@@ -153,14 +134,11 @@
         var biz = mem ? b.data : null;
         if (!biz) { $('none-email').textContent = user.email || ''; show('v-none'); return; }
         show('v-photos');
-        // Owners add and change photos. Staff can look but not change (the database enforces this too).
         if (mem.role !== 'owner') { viewOnly($('v-photos'), biz); return; }
         window.PhotoManager.mount($('v-photos'), { sb: sb, business: { id: biz.id, slug: biz.slug, name: CFG.brand } });
       });
     }).catch(function (e) { show('v-signin'); say('Couldn’t load your account: ' + (e.message || e), true); });
   }
-
-  // Staff: the website's photos, view only.
   function viewOnly(root, biz) {
     root.innerHTML = '<div class="card"><h2 style="margin:0 0 6px;font-size:20px">Website photos</h2>' +
       '<p class="msg" style="margin:0 0 12px">Only the owners can add or change the photos on this website. You can see them here.</p>' +
@@ -183,7 +161,6 @@
       });
     }).catch(function (e) { $('vo-grid').innerHTML = ''; var m = document.createElement('p'); m.className = 'msg err'; m.textContent = 'Couldn’t load photos: ' + (e.message || e); $('vo-grid').append(m); });
   }
-
   var usePw = true;
   $('b-toggle').addEventListener('click', function () {
     usePw = !usePw;

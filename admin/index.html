@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Owner area (demo) · Driftwood Building Co</title>
+<meta name="theme-color" content="#F5F3F3">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<!--
+  Driftwood Building Co is a made-up demo company. This is its demo owner area ("back door").
+  Nothing here is connected to a lead tracker. The Books button opens Trades Books on the separate
+  driftwood-demo business; "Try the demo" signs in a read-only demo login there (the database refuses every change).
+-->
+<style>
+  :root { --accent: #2D4955; --gold: #5DB5C0; --ink: #1d1d1f; --muted: #6b6b70; --line: #e3e1dc; --bg: #f7f6f3; --card: #fff; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+  header { border-top: 3px solid var(--gold); position: sticky; top: 0; z-index: 5; background: var(--card); border-bottom: 1px solid var(--line); padding: 10px 14px; }
+  .bar { display: flex; align-items: center; gap: 8px; max-width: 760px; margin: 0 auto; flex-wrap: wrap; }
+  .bar h1 { font-size: 18px; margin: 0; flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  main { max-width: 760px; margin: 0 auto; padding: 14px 14px 60px; display: grid; gap: 12px; }
+  button, .btn { font: inherit; min-height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); padding: 0 14px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  .btn.small { min-height: 36px; padding: 0 10px; font-size: 14px; }
+  .btn.big { width: 100%; min-height: 52px; font-size: 17px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+  .card h2 { margin: 0 0 6px; font-size: 20px; }
+  .muted { color: var(--muted); font-size: 14px; margin: 6px 0 0; }
+  .note { background: #e8f4f6; border: 1px solid #b9dde2; border-radius: 16px; padding: 12px 14px; font-size: 14px; }
+  .row-btns { display: grid; gap: 8px; margin-top: 14px; }
+  .lead { border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin-top: 8px; }
+  .l-top { display: flex; gap: 8px; align-items: baseline; }
+  .l-name { font-weight: 700; flex: 1; }
+  .chip { font-size: 12px; border-radius: 99px; padding: 2px 8px; background: #efede8; white-space: nowrap; }
+  .chip.new { background: var(--accent); color: #fff; }
+  .l-sub { font-size: 14px; color: var(--muted); margin-top: 2px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <h1>Owner area · Driftwood</h1>
+    <a class="btn small" href="#leads">📋 Leads</a>
+    <a class="btn small" id="books-link" href="https://trades-books.netlify.app/?b=driftwood-demo" rel="noopener" hidden>📒 Books</a>
+    <a class="btn small" href="/">Site</a>
+  </div>
+</header>
+<main>
+  <p class="note">This is a demo. Driftwood Building Co is a made-up company, and everything on this page is sample data.</p>
+
+  <section class="card" id="books-card" hidden>
+    <h2>📒 Books</h2>
+    <p class="muted">Job costs, receipts, subs, quotes and progress invoices with holdback, all on your phone. Trades Books has its own login, separate from this site.</p>
+    <div class="row-btns">
+      <a class="btn primary big" id="try-demo" href="https://trades-books.netlify.app/?b=driftwood-demo&amp;demo=go" rel="noopener">Try the demo</a>
+      <a class="btn big" id="books-open" href="https://trades-books.netlify.app/?b=driftwood-demo" rel="noopener">Open Books (sign in)</a>
+    </div>
+    <p class="muted">The demo is read-only: look around as much as you like, nothing can be changed.</p>
+  </section>
+
+  <section class="card" id="leads">
+    <h2>📋 Leads</h2>
+    <p class="muted">On a live site, quote requests from the website land here. These are samples.</p>
+    <div class="lead"><div class="l-top"><span class="l-name">Sample Homeowner F</span><span class="chip new">New</span></div><div class="l-sub">Kitchen renovation · quote request from the website</div></div>
+    <div class="lead"><div class="l-top"><span class="l-name">Sample Homeowner G</span><span class="chip">Contacted</span></div><div class="l-sub">Deck rebuild · follow up next week</div></div>
+    <div class="lead"><div class="l-top"><span class="l-name">Sample Homeowner H</span><span class="chip">Booked</span></div><div class="l-sub">Basement suite · site visit booked</div></div>
+  </section>
+</main>
+<script>
+  // ★ BOOKS ★ Trades Books for the Driftwood demo business (driftwood-demo). On for the demo site.
+  var BOOKS_ENABLED = true;
+  document.getElementById('books-link').hidden = !BOOKS_ENABLED;
+  document.getElementById('books-card').hidden = !BOOKS_ENABLED;
+</script>
+</body>
+</html>
